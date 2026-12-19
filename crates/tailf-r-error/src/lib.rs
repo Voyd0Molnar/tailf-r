@@ -1,5 +1,7 @@
 //! Error types for the tailf-r platform.
 
+#![forbid(unsafe_code)]
+
 use miette::Diagnostic;
 use thiserror::Error;
 

@@ -1,5 +1,7 @@
 //! Predictor abstraction layer, factory and registry.
 
+#![forbid(unsafe_code)]
+
 // Facade re-exports so submodules can keep their `crate::` paths.
 pub use tailf_r_domain as domain;
 pub use tailf_r_error as error;

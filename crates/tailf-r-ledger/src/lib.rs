@@ -1,6 +1,8 @@
 //! Content-addressed prediction ledger. Every guess, every outcome, forever,
 //! in SQLite, with SHA-256 attestations. For compliance.
 
+#![forbid(unsafe_code)]
+
 use std::path::{Path, PathBuf};
 
 use parking_lot::Mutex;

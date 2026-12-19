@@ -1,5 +1,7 @@
 //! Strongly-typed domain primitives. Every `String` deserves a newtype.
 
+#![forbid(unsafe_code)]
+
 pub mod spec;
 pub use spec::{Backend, LinesSpec};
 

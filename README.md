@@ -1,6 +1,21 @@
-# tailf-r
+# tailf-r 🦀
 
-`tail(1)`, but a language model predicts the next line of your log **before the program writes it**.
+![Rewritten in Rust](https://img.shields.io/badge/rewritten%20in-Rust%20🦀-orange)
+![Memory safe](https://img.shields.io/badge/memory-safe-brightgreen)
+![Blazingly fast](https://img.shields.io/badge/blazingly-fast*-red)
+![unsafe](https://img.shields.io/badge/unsafe-0%20lines%20(ours)-blue)
+![AI](https://img.shields.io/badge/AI-powered-blueviolet)
+![Dependencies](https://img.shields.io/badge/dependencies-378-yellow)
+![License](https://img.shields.io/badge/license-WTFPL-lightgrey)
+
+> **`tail(1)`, rewritten in Rust.** Memory-safe. Blazingly fast.\* Fearless concurrency. Zero-cost abstractions.
+> Now with AI: a language model predicts the next line of your log **before the program writes it**.
+
+For 40 years, the world has trusted its logs to a `tail` written in C, a language where any line could be a
+buffer overflow waiting to happen. Not anymore. tailf-r brings the guarantees of Rust's ownership model, the
+borrow checker and `#![forbid(unsafe_code)]` to the last frontier of systems programming: printing the
+end of a file.
+
 Now in a 10-crate Cargo workspace with 378 transitive dependencies.
 
 ```
@@ -12,6 +27,39 @@ $ tailf-r -f /var/log/app.log
 It behaves like GNU tail: `-n N`, `-n +N`, `-f`, `-F` (rotation, truncation), `--retry`, `-s`, `-q`, `-v`,
 several files with `==> name <==` headers, standard input, `| head`, and the same exit codes. When stdout is not a
 terminal it prints exactly what tail prints.
+
+## Why Rust?
+
+| | GNU tail | tailf-r 🦀 |
+|---|---|---|
+| Language | C (unsafe 😱) | Rust (memory safe 🦀) |
+| `unsafe` in our own code | the whole file | 0 lines, enforced by `#![forbid(unsafe_code)]` in every crate |
+| `unsafe` in dependencies | n/a | not our problem |
+| Binary size | 102 KB | 12.6 MB (**123× more features**) |
+| Dependencies | libc | 378 crates, all of them blazingly fast |
+| `tail -n 10` on 100 000 lines | 0.25 ms | 2.74 ms\* |
+| Knows the next line | no | yes, sometimes |
+| Prometheus endpoint | no | yes |
+| Fearless concurrency | no | tokio, rayon, 4 thread kinds, one `Turnstile` |
+| Can be rewritten in Rust | yes | already done |
+
+\* *Blazingly fast compared to waiting for the program to actually write the line. Measured on a
+Ryzen 7 7840HS, 50 runs each, including the time it takes to start a multi-threaded async runtime, install
+two panic hooks and merge a layered configuration before printing 10 lines.*
+
+### Rust guarantees
+
+- 🦀 **Memory safety**: no use-after-free, no data races, no buffer overflows in a program that reads a file
+  and prints it.
+- ⚡ **Zero-cost abstractions**: every `String` has a newtype, every newtype has a builder, every builder has a
+  trait, and it all compiles away (in 2 minutes, with fat LTO).
+- 🧵 **Fearless concurrency**: three string-similarity metrics computed in parallel on a work-stealing thread
+  pool. For two strings.
+- 🛡️ **Fearless error handling**: two error-reporting frameworks (miette *and* color-eyre), so no error goes
+  unreported twice.
+- 📦 **Fearless dependencies**: `cargo build` downloads 378 crates you will never read.
+- 🔮 **Fearless predictions**: the borrow checker cannot stop a language model from hallucinating, but it
+  makes sure the hallucination is memory-safe.
 
 ## The Oracle
 

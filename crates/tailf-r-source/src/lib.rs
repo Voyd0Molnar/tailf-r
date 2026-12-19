@@ -1,6 +1,8 @@
 //! Line sources: files (with -f / -F semantics) and standard input.
 //! Each source runs on its own OS thread and talks to the engine over a channel.
 
+#![forbid(unsafe_code)]
+
 use std::{
     collections::VecDeque,
     fs::File,

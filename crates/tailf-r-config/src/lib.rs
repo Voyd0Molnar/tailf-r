@@ -1,5 +1,7 @@
 //! Layered configuration: defaults < config.toml < TAILF_R_* environment < CLI.
 
+#![forbid(unsafe_code)]
+
 use std::path::PathBuf;
 
 use figment::{

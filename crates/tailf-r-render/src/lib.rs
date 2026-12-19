@@ -1,6 +1,8 @@
 //! Terminal output. The "ghost" is a dimmed line under the cursor, printed
 //! without a newline so the next real line can wipe it.
 
+#![forbid(unsafe_code)]
+
 use std::io::{self, Write};
 
 use crossterm::{

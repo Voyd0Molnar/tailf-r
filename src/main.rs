@@ -1,5 +1,7 @@
 //! tailf-r: Predictive Log Streaming platform. Also a tail.
 
+#![forbid(unsafe_code)]
+
 mod build_info;
 mod cli;
 

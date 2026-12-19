@@ -1,5 +1,7 @@
 //! The event loop: real lines in, guesses out.
 
+#![forbid(unsafe_code)]
+
 use std::{
     sync::Arc,
     time::{Duration, Instant},
