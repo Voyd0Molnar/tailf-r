@@ -88,3 +88,7 @@ log), Predictive Log Streaming after the program goes quiet, and the Enterprise 
 cargo build --release      # fat LTO, one codegen unit, 378 crates: get a coffee
 cargo install --path .
 ```
+
+## License
+
+[WTFPL](LICENSE). You just do what you want to. Predictive Log Streaming included.

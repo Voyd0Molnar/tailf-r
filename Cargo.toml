@@ -18,6 +18,7 @@ version = "0.2.0"
 edition = "2024"
 rust-version = "1.85"
 authors = ["Tail Touch"]
+license = "WTFPL"
 
 [workspace.dependencies]
 anyhow = "1.0.105"
@@ -76,6 +77,7 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
+license.workspace = true
 description = "tail(1), but a language model predicts the next line before the program writes it"
 keywords = ["tail", "ai", "llm", "logs", "blazingly-fast"]
 categories = ["command-line-utilities"]
