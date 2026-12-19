@@ -1,0 +1,18 @@
+[package]
+name = "tailf-r-ledger"
+description = "Content-addressed SQLite prediction ledger"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+
+[dependencies]
+rusqlite.workspace = true
+sha2.workspace = true
+hex.workspace = true
+directories.workspace = true
+chrono.workspace = true
+tracing.workspace = true
+parking_lot.workspace = true
+tailf-r-domain.workspace = true
+tailf-r-error.workspace = true

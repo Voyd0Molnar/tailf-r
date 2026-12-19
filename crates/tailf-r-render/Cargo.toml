@@ -1,0 +1,14 @@
+[package]
+name = "tailf-r-render"
+description = "Ghost-line terminal renderer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+
+[dependencies]
+crossterm.workspace = true
+owo-colors.workspace = true
+typed-builder.workspace = true
+unicode-width.workspace = true
+tailf-r-domain.workspace = true

@@ -1,0 +1,19 @@
+[package]
+name = "tailf-r-source"
+description = "Line sources: files, stdin, rotation, inotify"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+notify.workspace = true
+parking_lot.workspace = true
+tokio.workspace = true
+typed-builder.workspace = true
+tailf-r-domain.workspace = true
+tailf-r-error.workspace = true
+
+[dev-dependencies]
+uuid.workspace = true

@@ -1,0 +1,12 @@
+[package]
+name = "tailf-r-config"
+description = "Layered configuration (TOML + environment) via figment"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+
+[dependencies]
+figment.workspace = true
+serde.workspace = true
+directories.workspace = true

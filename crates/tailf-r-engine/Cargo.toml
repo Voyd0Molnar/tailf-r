@@ -1,0 +1,21 @@
+[package]
+name = "tailf-r-engine"
+description = "The prediction event loop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+
+[dependencies]
+parking_lot.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+typed-builder.workspace = true
+strsim.workspace = true
+rayon.workspace = true
+tailf-r-domain.workspace = true
+tailf-r-oracle.workspace = true
+tailf-r-render.workspace = true
+tailf-r-source.workspace = true
+tailf-r-telemetry.workspace = true
+tailf-r-ledger.workspace = true

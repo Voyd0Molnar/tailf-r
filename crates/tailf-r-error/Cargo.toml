@@ -1,0 +1,13 @@
+[package]
+name = "tailf-r-error"
+description = "Error types, diagnostics and strerror(3) emulation for tailf-r"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+
+[dependencies]
+miette.workspace = true
+thiserror.workspace = true
+reqwest.workspace = true
+rusqlite.workspace = true
